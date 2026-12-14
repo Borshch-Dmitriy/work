@@ -1,0 +1,17 @@
+def first_unique_char(s: str) -> int:
+    """Find the first unique character in a string"""
+
+    if not isinstance(s, str) or len(s) < 1: return -1
+    res = {}
+    for char in s:
+        res[char] = res.get(char, 0) + 1
+    for i, char in enumerate(s):
+        if res[char] == 1:
+            return i
+    return -1
+
+
+
+
+
+print(first_unique_char("aabbccdde"))
